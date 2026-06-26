@@ -31,6 +31,7 @@ export default function ExpenseTracker({ user }) {
   const [note, setNote] = useState('')
   const [amount, setAmount] = useState('')
   const [categoryId, setCategoryId] = useState('')
+  const [txDate, setTxDate] = useState(todayStr())
 
   const [modalOpen, setModalOpen] = useState(false)
   const [newCatName, setNewCatName] = useState('')
@@ -119,7 +120,7 @@ export default function ExpenseTracker({ user }) {
     const cat = categories.find((c) => c.id === categoryId)
     const newTx = {
       user_id: user.id,
-      date: todayStr(),
+      date: txDate,
       note: note.trim() || cat?.name || 'Трата',
       amount: amt,
       category_id: categoryId,
@@ -321,6 +322,12 @@ export default function ExpenseTracker({ user }) {
               </option>
             ))}
           </select>
+          <input
+            type="date"
+            value={txDate}
+            max={todayStr()}
+            onChange={(e) => setTxDate(e.target.value)}
+          />
           <button type="submit">Добавить</button>
         </div>
       </form>
