@@ -128,9 +128,10 @@ export default function ExpenseTracker({ user }) {
 
     const { data, error } = await supabase.from('transactions').insert(newTx).select().single()
     if (!error && data) {
-      setTransactions((prev) => [data, ...prev])
+      setTransactions((prev) => [data, ...prev].sort((a, b) => b.date.localeCompare(a.date)))
       setNote('')
       setAmount('')
+      setTxDate(todayStr())
     }
   }
 
@@ -398,7 +399,7 @@ export default function ExpenseTracker({ user }) {
                       onClick={() => handleDeleteTransaction(t.id)}
                       title="Удалить"
                     >
-                      \u2715
+                      ✕
                     </button>
                   </div>
                 )
@@ -428,7 +429,7 @@ export default function ExpenseTracker({ user }) {
                     onClick={() => handleDeleteCategory(c.id)}
                     title="Удалить"
                   >
-                    \u2715
+                    ✕
                   </button>
                 </div>
               ))}
