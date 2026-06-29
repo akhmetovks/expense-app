@@ -399,7 +399,7 @@ export default function ExpenseTracker({ user }) {
                       onClick={() => handleDeleteTransaction(t.id)}
                       title="Удалить"
                     >
-                      \u2715
+                      ✕
                     </button>
                   </div>
                 )
@@ -429,7 +429,7 @@ export default function ExpenseTracker({ user }) {
                     onClick={() => handleDeleteCategory(c.id)}
                     title="Удалить"
                   >
-                    \u2715
+                    ✕
                   </button>
                 </div>
               ))}
